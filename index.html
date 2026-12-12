@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C语言报错速查小助手</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    color: #e2e8f0;
+  }
+  .card {
+    width: 100%;
+    max-width: 640px;
+    background: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    letter-spacing: 1px;
+  }
+  .subtitle {
+    margin: 0 0 24px;
+    font-size: 13px;
+    color: #94a3b8;
+  }
+  .search-row {
+    display: flex;
+    gap: 10px;
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 14px;
+    font-size: 15px;
+    color: #e2e8f0;
+    background: #0b1220;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  input::placeholder { color: #64748b; }
+  input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, .25);
+  }
+  button {
+    padding: 12px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    background: #2563eb;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background .2s, transform .1s;
+  }
+  button:hover { background: #1d4ed8; }
+  button:active { transform: scale(.97); }
+  .result {
+    margin-top: 22px;
+    padding: 16px 18px;
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+    line-height: 1.6;
+    background: #0b1220;
+    border: 1px dashed #334155;
+    border-radius: 10px;
+    color: #94a3b8;
+    word-break: break-word;
+  }
+  .result.hit {
+    border-style: solid;
+    border-color: #22c55e;
+    color: #bbf7d0;
+    background: rgba(34, 197, 94, .08);
+  }
+  .result.miss {
+    border-style: solid;
+    border-color: #f59e0b;
+    color: #fcd34d;
+    background: rgba(245, 158, 11, .08);
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <h1>C语言报错速查小助手</h1>
+    <p class="subtitle">输入常见编译 / 运行报错关键字，快速定位原因</p>
+
+    <div class="search-row">
+      <input id="errInput" type="text" placeholder="例如：segmentation fault / undefined reference" autocomplete="off">
+      <button id="searchBtn">查询</button>
+    </div>
+
+    <div id="result" class="result">等待查询…</div>
+  </main>
+
+<script>
+  var DICT = {
+    "segmentation fault": "段错误：通常是数组越界或指针未初始化",
+    "undefined reference": "未定义引用：通常是函数名拼写错误或未链接库"
+  };
+
+  var input = document.getElementById("errInput");
+  var btn = document.getElementById("searchBtn");
+  var result = document.getElementById("result");
+
+  function query() {
+    var key = input.value.trim().toLowerCase().replace(/\s+/g, " ");
+    if (!key) {
+      result.className = "result";
+      result.textContent = "请输入报错关键字";
+      return;
+    }
+    if (DICT.hasOwnProperty(key)) {
+      result.className = "result hit";
+      result.textContent = DICT[key];
+    } else {
+      result.className = "result miss";
+      result.textContent = "暂未收录该报错，可尝试输入：segmentation fault 或 undefined reference";
+    }
+  }
+
+  btn.addEventListener("click", query);
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") query();
+  });
+</script>
+</body>
+</html>
